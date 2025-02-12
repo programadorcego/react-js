@@ -1,15 +1,10 @@
 import React from "react";
-import styles from "./app.module.css";
+import ComponenteFilho from "./ComponenteFilho";
 
 const App = () => {
-    const handleClick = (text) => {
-        alert(text);
-    }
-    
     return (
         <>
-            <button onClick={() => handleClick("Parâmetro da função")}>Clique aqui</button>
-            <p>Texto</p>
+            <ComponenteFilho text="Meu texto" />
         </>
     );
 }
