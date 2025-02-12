@@ -1,8 +1,8 @@
 import React from "react";
 
-const ComponenteFilho = (props) => {
+const ComponenteFilho = ({text, children}) => {
     return (
-        <p>{props.text}</p>
+        <p>{`${text} ${children}`}</p>
     );
 }
 

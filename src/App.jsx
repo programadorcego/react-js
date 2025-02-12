@@ -4,7 +4,7 @@ import ComponenteFilho from "./ComponenteFilho";
 const App = () => {
     return (
         <>
-            <ComponenteFilho text="Meu texto" />
+            <ComponenteFilho text="olá">Meu Componente</ComponenteFilho>
         </>
     );
 }
