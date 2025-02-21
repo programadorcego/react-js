@@ -1,14 +1,16 @@
-import React from "react";
-import ComponenteFilho from "./ComponenteFilho";
+import React, { useState } from "react";
 
 const App = () => {
-    const funcao = (valor) => {
-        alert(valor);
-    };
+    const [contador, setContador] = useState(0);
 
+    const handleClick = () => {
+        setContador(contador + 1);
+    };
+    
     return (
         <>
-            <ComponenteFilho funcao={funcao} />
+            <button onClick={handleClick}>Clique aqui</button>
+            <p>{contador}</p>
         </>
     );
 }
