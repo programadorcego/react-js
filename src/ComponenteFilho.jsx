@@ -1,8 +1,15 @@
 import React from "react";
 
-const ComponenteFilho = ({text, children}) => {
+const ComponenteFilho = ({funcao}) => {
+    const handleClick = () => {
+        funcao("valor passado pelo compomente filho");
+    }
+
+
     return (
-        <p>{`${text} ${children}`}</p>
+        <>
+<button onClick={handleClick}>Clique aqui</button>
+        </>
     );
 }
 
