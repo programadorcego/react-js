@@ -1,16 +1,19 @@
 import React, { useState } from "react";
 
 const App = () => {
-    const [contador, setContador] = useState(0);
+    const [lista, setLista] = useState([1]);
 
-    const handleClick = () => {
-        setContador(contador + 1);
-    };
+    const adicionar = () => {
+setLista(l => [...l, l.length + 1]);
+    }
     
     return (
         <>
-            <button onClick={handleClick}>Clique aqui</button>
-            <p>{contador}</p>
+            <button onClick={adicionar}>Adicionar</button>
+
+            <ul>
+                {lista.map((l, i) => (<li key={i}>{l}</li>))}
+            </ul>
         </>
     );
 }
