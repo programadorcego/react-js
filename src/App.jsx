@@ -1,12 +1,15 @@
-import React, { useRef } from "react";
+import React, { useState, useEffect } from "react";
 
 const App = () => {
-    const inputRef = useRef();
+    const [count, setCount] = useState(0);
+
+    useEffect(() => {
+        setTimeout(() => setCount(old => old + 1), 5000);
+    }, []);
 
     return (
         <>
-            <input type="text" ref={inputRef} />
-            <button onClick={() => inputRef.current.focus()}>Focar</button>
+            <p>{count}</p>
         </>
     );
 }
