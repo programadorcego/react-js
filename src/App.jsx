@@ -2,14 +2,17 @@ import React, { useState, useEffect } from "react";
 
 const App = () => {
     const [count, setCount] = useState(0);
+    const [double, setDouble] = useState(0);
 
     useEffect(() => {
-        setTimeout(() => setCount(old => old + 1), 5000);
-    }, []);
+        setDouble(count * 2);
+    }, [count]);
 
     return (
         <>
-            <p>{count}</p>
+            <p>Número: {count}</p>
+            <p>Dobro: {double}</p>
+            <button onClick={() => setCount(count + 1)}>Aumentar</button>
         </>
     );
 }
