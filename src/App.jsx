@@ -1,19 +1,12 @@
-import React, { useState } from "react";
+import React, { useRef } from "react";
 
 const App = () => {
-    const [lista, setLista] = useState([1]);
+    const inputRef = useRef();
 
-    const adicionar = () => {
-setLista(l => [...l, l.length + 1]);
-    }
-    
     return (
         <>
-            <button onClick={adicionar}>Adicionar</button>
-
-            <ul>
-                {lista.map((l, i) => (<li key={i}>{l}</li>))}
-            </ul>
+            <input type="text" ref={inputRef} />
+            <button onClick={() => inputRef.current.focus()}>Focar</button>
         </>
     );
 }
