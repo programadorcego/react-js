@@ -1,18 +1,17 @@
 import React, { useState, useEffect } from "react";
 
 const App = () => {
-    const [count, setCount] = useState(0);
-    const [double, setDouble] = useState(0);
+    const [names, setNames] = useState([]);
 
-    useEffect(() => {
-        setDouble(count * 2);
-    }, [count]);
+    useEffect(async () => {
+        const fetchNames = await fetch(`http://localhost/api/`);
+        const response = await fetchNames.json();
+        setNames(response);
+    }, []);
 
     return (
         <>
-            <p>Número: {count}</p>
-            <p>Dobro: {double}</p>
-            <button onClick={() => setCount(count + 1)}>Aumentar</button>
+            {names.map(name => (<p key={name.id}>{name.name}</p>))}
         </>
     );
 }
