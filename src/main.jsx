@@ -5,6 +5,5 @@ import App from "./App";
 createRoot(document.querySelector("#root")).render(
     <div>
         <App />
-        <App />
     </div>
 );
