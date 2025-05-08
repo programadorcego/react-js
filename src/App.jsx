@@ -5,12 +5,22 @@ import About from "./Components/About";
 import Contact from "./Components/Contact";
 
 const App = () => {
+    const routes = [
+        {
+            path: "about",
+            element: <About />,
+        },
 
-    return (
+        {
+            path: "contact",
+            element: <Contact />,
+        }
+    ]
+;    return (
             <Routes>
                 <Route index element={<Home />} />
-                <Route path="about" element={<About />} />
-                <Route path="contact" element={<Contact />} />
+                {routes.map((route, i) => <Route key={i} path={route.path} element={route.element} caseSensitive={true} />)}
+                <Route path="*" element={<h1>Página não encontrada</h1>} />
             </Routes>
     );
 }
