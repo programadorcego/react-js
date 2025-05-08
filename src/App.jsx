@@ -1,21 +1,26 @@
 import React, { useState, useEffect } from "react";
 import "./app.css";
+import "./app.css";
 
 const App = () => {
-    const [dark, setDark] = useState(false);
+    const [fontSize, setFontSize] = useState(16);
+
+    const setRootFontSize = () => {
+        document.querySelector(':root').style.fontSize = `${fontSize}px`;
+    };
 
     useEffect(() => {
-        if (dark) {
-            document.body.classList.add('dark');
-        } else {
-            document.body.classList.remove('dark');
-        }
-    }, [dark]);
+        setRootFontSize();
+    }, [fontSize]);
 
     return (
         <>
-        <p>Texto</p>
-        <button onClick={() => setDark(!dark)}>Alternar Tema</button>
+            <button onClick={() => setFontSize(prev => (prev < 32) ? prev + 2 : prev)}>Aumentar Fonte</button>
+            <button onClick={() => setFontSize(prev => (prev > 10) ? prev - 2 : prev)}>Diminuir Fonte</button>
+
+            <h1>Título</h1>
+            <p>Texto</p>
+            <p>{fontSize}</p>
         </>
     );
 }
