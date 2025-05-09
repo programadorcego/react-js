@@ -3,6 +3,8 @@ import { Routes, Route, NavLink } from "react-router-dom";
 import Home from "./Components/Home";
 import About from "./Components/About";
 import Contact from "./Components/Contact";
+import Login from "./Components/Login";
+import Dashboard from "./Components/Dashboard";
 
 const App = () => {
     const routes = [
@@ -27,6 +29,8 @@ const App = () => {
                 <Routes>
                     <Route index element={<Home />} />
                     {routes.map((route, i) => <Route key={i} path={route.path} element={route.element} caseSensitive={true} />)}
+                    <Route path="login" element={<Login />} />
+                    <Route path="dashboard" element={<Dashboard />} />
                     <Route path="*" element={<h1>Página não encontrada</h1>} />
                 </Routes>
             </>
