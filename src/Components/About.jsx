@@ -8,7 +8,7 @@ const About = () => {
         <>
             <h1>Sobre</h1>
 
-            <button onClick={() => navigate("/contact")}>Ir para contato</button>
+            <button onClick={() => navigate("/contactw")}>Ir para contato</button>
         </>
     );
 };

@@ -5,6 +5,7 @@ import About from "./Components/About";
 import Contact from "./Components/Contact";
 import Login from "./Components/Login";
 import Dashboard from "./Components/Dashboard";
+import Products from "./Components/Products";
 
 const App = () => {
     const routes = [
@@ -31,6 +32,7 @@ const App = () => {
                     {routes.map((route, i) => <Route key={i} path={route.path} element={route.element} caseSensitive={true} />)}
                     <Route path="login" element={<Login />} />
                     <Route path="dashboard" element={<Dashboard />} />
+                    E<Route path="products/:id" element={<Products />} />
                     <Route path="*" element={<h1>Página não encontrada</h1>} />
                 </Routes>
             </>
