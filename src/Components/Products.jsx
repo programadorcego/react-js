@@ -6,7 +6,7 @@ const Products = () => {
 
     return (
         <>
-            <h1>Produto {id}</h1>
+            {id ? <h1>Produto {id}</h1> : <h1>Lista de Produtos</h1>}
         </>
     );
 };

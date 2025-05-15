@@ -32,7 +32,7 @@ const App = () => {
                     {routes.map((route, i) => <Route key={i} path={route.path} element={route.element} caseSensitive={true} />)}
                     <Route path="login" element={<Login />} />
                     <Route path="dashboard" element={<Dashboard />} />
-                    E<Route path="products/:id" element={<Products />} />
+                    E<Route path="products/:id?" element={<Products />} />
                     <Route path="*" element={<h1>Página não encontrada</h1>} />
                 </Routes>
             </>
