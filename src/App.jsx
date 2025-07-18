@@ -6,6 +6,7 @@ import Contact from "./Components/Contact";
 import Login from "./Components/Login";
 import Dashboard from "./Components/Dashboard";
 import Products from "./Components/Products";
+import Services from "./Components/Services";
 
 const App = () => {
     const routes = [
@@ -33,6 +34,7 @@ const App = () => {
                     <Route path="login" element={<Login />} />
                     <Route path="dashboard" element={<Dashboard />} />
                     <Route path="products/:id?" element={<Products />} />
+                    <Route path="services/*" element={<Services />} />
                     <Route path="*" element={<h1>Página não encontrada</h1>} />
                 </Routes>
             </>
