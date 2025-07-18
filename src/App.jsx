@@ -34,7 +34,11 @@ const App = () => {
                     <Route path="login" element={<Login />} />
                     <Route path="dashboard" element={<Dashboard />} />
                     <Route path="products/:id?" element={<Products />} />
-                    <Route path="services/*" element={<Services />} />
+                    <Route path="services" element={<Services />}>
+                        <Route path="service1" element={<h2>Serviço 1</h2>} />
+                        <Route path="service2" element={<h2>Serviço 2</h2>} />
+                        <Route path="service3" element={<h2>Serviço 3</h2>} />
+                    </Route>
                     <Route path="*" element={<h1>Página não encontrada</h1>} />
                 </Routes>
             </>
