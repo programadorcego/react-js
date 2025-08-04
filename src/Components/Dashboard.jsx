@@ -1,11 +1,10 @@
 import React from "react";
 import { Navigate } from "react-router-dom";
-import { useContext } from "react";
-import { UserContext } from "./UserContext";
+import { useAuth } from "./UserContext";
 
 const Dashboard = () => {
     let logado = true;
-    const { username, email } = useContext(UserContext);
+    const { username, email } = useAuth();
 
     return (
         <>
