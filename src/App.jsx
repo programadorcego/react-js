@@ -7,6 +7,7 @@ import Login from "./Components/Login";
 import Dashboard from "./Components/Dashboard";
 import Products from "./Components/Products";
 import Services from "./Components/Services";
+import { UserContext } from "./Components/UserContext";
 
 const App = () => {
     const routes = [
@@ -28,19 +29,21 @@ const App = () => {
                     <NavLink to="/contact">Contato</NavLink>
                 </nav>
 
-                <Routes>
-                    <Route index element={<Home />} />
-                    {routes.map((route, i) => <Route key={i} path={route.path} element={route.element} caseSensitive={true} />)}
-                    <Route path="login" element={<Login />} />
-                    <Route path="dashboard" element={<Dashboard />} />
-                    <Route path="products/:id?" element={<Products />} />
-                    <Route path="services" element={<Services />}>
-                        <Route path="service1" element={<h2>Serviço 1</h2>} />
-                        <Route path="service2" element={<h2>Serviço 2</h2>} />
-                        <Route path="service3" element={<h2>Serviço 3</h2>} />
-                    </Route>
-                    <Route path="*" element={<h1>Página não encontrada</h1>} />
-                </Routes>
+                <UserContext.Provider value={{username: "Willian", email: "programadorcego@gmail.com"}}>
+                    <Routes>
+                        <Route index element={<Home />} />
+                        {routes.map((route, i) => <Route key={i} path={route.path} element={route.element} caseSensitive={true} />)}
+                        <Route path="login" element={<Login />} />
+                        <Route path="dashboard" element={<Dashboard />} />
+                        <Route path="products/:id?" element={<Products />} />
+                        <Route path="services" element={<Services />}>
+                            <Route path="service1" element={<h2>Serviço 1</h2>} />
+                            <Route path="service2" element={<h2>Serviço 2</h2>} />
+                            <Route path="service3" element={<h2>Serviço 3</h2>} />
+                        </Route>
+                        <Route path="*" element={<h1>Página não encontrada</h1>} />
+                    </Routes>
+                </UserContext.Provider>
             </>
         );
 }
